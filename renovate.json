@@ -11,6 +11,20 @@
     {
       "matchManagers": ["github-actions"],
       "groupName": "GitHub Actions"
+    },
+    {
+      "matchDepNames": ["zizmor"],
+      "groupName": "GitHub Actions"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "zizmor version run by zizmor-action",
+      "managerFilePatterns": ["/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": ["zizmorcore/zizmor-action@\\S+ # \\S+\\s+with:\\s+version: (?<currentValue>\\S+)"],
+      "depNameTemplate": "zizmor",
+      "datasourceTemplate": "pypi"
     }
   ]
 }
